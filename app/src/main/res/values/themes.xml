@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MidTerm" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+
+        <item name="fontFamily">@font/poppins_regular</item>
+    </style>
+
+    <style name="Theme.MidTerm" parent="Base.Theme.MidTerm" />
+</resources>
