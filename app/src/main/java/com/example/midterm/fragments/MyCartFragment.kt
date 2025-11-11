@@ -16,7 +16,6 @@ class MyCartFragment : Fragment() {
 
     private val cartViewModel: CartViewModel by activityViewModels()
 
-    // Retrieve arguments passed via Navigation Component
     private val args: MyCartFragmentArgs by navArgs()
 
     override fun onCreateView(
@@ -37,40 +36,34 @@ class MyCartFragment : Fragment() {
         val quantityTextView: TextView = view.findViewById(R.id.quantityTextView)
         val totalTextView: TextView = view.findViewById(R.id.totalTextView)
 
-        // A) Data Passing: Retrieve and set initial price
         val receivedPrice = args.productPrice
         cartViewModel.setProductPrice(receivedPrice)
 
-        // Observe LiveData from ViewModel to update UI
         cartViewModel.productPrice.observe(viewLifecycleOwner) { price ->
-            unitPriceTextView.text = "$price$" // Display unit price
+            unitPriceTextView.text = "$price$"
         }
 
         cartViewModel.productQuantity.observe(viewLifecycleOwner) { quantity ->
-            quantityTextView.text = quantity.toString() // 1. Update quantity display
+            quantityTextView.text = quantity.toString()
         }
 
         cartViewModel.totalPrice.observe(viewLifecycleOwner) { total ->
-            totalTextView.text = "$total $" // 2. Update Total price calculation
+            totalTextView.text = "$total $"
         }
 
-        // B) Quantity Change and Total Price Calculation: Listeners
         plusButton.setOnClickListener {
             cartViewModel.increaseQuantity()
         }
 
         minusButton.setOnClickListener {
-            cartViewModel.decreaseQuantity() // Logic ensures quantity doesn't drop below 1
+            cartViewModel.decreaseQuantity()
         }
 
-        // Navigation Actions
         placeOrderButton.setOnClickListener {
-            // Forward Navigation
             findNavController().navigate(R.id.action_myCartFragment_to_successFragment)
         }
 
         backArrowIcon.setOnClickListener {
-            // Back Navigation (finish() equivalent in Fragments)
             findNavController().popBackStack()
         }
     }

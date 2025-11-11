@@ -3,4 +3,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="main_txt">#5B5959</color>
+    <color name="_808080">#808080</color>
+    <color name="ff9800">#FF9800</color>
+    <color name="_0418ce">#0418CE</color>
+    <color name="_1d1e20">#1D1E20</color>
+    <color name="_5b5959">#5B5959</color>
+    <color name="_3f4343">#3F4343</color>
+    <color name="ff9900">#FF9900</color>
 </resources>
